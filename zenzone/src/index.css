@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+body {
+  @apply bg-mist font-body text-ink antialiased;
+  background-image: radial-gradient(1200px 600px at 85% -10%, #E6E2F2 0%, transparent 60%),
+                    radial-gradient(900px 500px at -10% 110%, #DDE8E0 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3 { @apply font-display; }
+
+:focus-visible { outline: 3px solid #9D92C6; outline-offset: 3px; border-radius: 8px; }
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium transition-colors;
+}
+.btn-primary { @apply bg-sage-600 text-white hover:bg-sage-700; }
+.btn-soft { @apply bg-sage-100 text-sage-700 hover:bg-sage-200; }
+.btn-quiet { @apply text-sage-700 hover:bg-sage-100; }
+
+.panel { @apply rounded-3xl bg-paper/80 p-6 ring-1 ring-sage-100 backdrop-blur; }
+
+/* Meditation background: two slow drifting blobs, only while a session runs */
+@keyframes drift-a { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-30px) scale(1.15); } }
+@keyframes drift-b { 0%,100% { transform: translate(0,0) scale(1.1); } 50% { transform: translate(-50px,30px) scale(0.95); } }
+.blob-a { animation: drift-a 14s ease-in-out infinite; }
+.blob-b { animation: drift-b 18s ease-in-out infinite; }
+
+/* The breathing circle is scaled from JS (one clock drives the scale, text and chimes) */
+.breath-circle { will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob-a, .blob-b { animation: none; }
+}
